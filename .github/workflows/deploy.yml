@@ -36,6 +36,8 @@ jobs:
           sed -i 's#ume_block : 1#ume_block : 0#' academic-game/build/web/index.html
           # version the game archive so browsers fetch fresh code after every deploy
           sed -i "s#\"academic-game.tar.gz\"#\"academic-game.tar.gz?v=${GITHUB_SHA::8}\"#" academic-game/build/web/index.html
+          # Google Analytics, same property as fredpoole.github.io
+          python academic-game/.github/add_ga.py academic-game/build/web/index.html
       - uses: actions/upload-pages-artifact@v3
         with:
           path: academic-game/build/web
